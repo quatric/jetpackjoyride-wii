@@ -83,3 +83,11 @@ If you enjoy my work and want to support me:
 
 This project is not affiliated with Halfbrick Studios. Jetpack Joyride and all related assets are trademarks or property of their respective owners. All rights reserved.
 No assets or program code from Jetpack Joyride are included in this repository. We do not condone piracy and encourage users to legally obtain the original game.
+
+
+---
+
+## Contact
+
+- Email: quatricsoftware@gmail.com
+- Discord: https://discord.gg/GDsUqK498S
