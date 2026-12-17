@@ -12,7 +12,8 @@
 #include "util.h"
 
 /* Install a private bionic TLS block for code running on the current thread. */
-void install_bionic_tls(void *buf) {
-  memset(buf, 0, BIONIC_TLS_SIZE);
-  armSetTlsRw((uint8_t *)buf + BIONIC_TLS_TP_OFFSET);
+void install_bionic_tls(void *buf)
+{
+    memset(buf, 0, BIONIC_TLS_SIZE);
+    armSetTlsRw((uint8_t *)buf + BIONIC_TLS_TP_OFFSET);
 }

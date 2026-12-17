@@ -13,7 +13,7 @@
 
 extern FILE *stderr_fake;
 extern DynLibFunction dynlib_functions[];
-uintptr_t dynlib_find_export(const char *name);  /* search shim table (for dlsym) */
+uintptr_t dynlib_find_export(const char *name); /* search shim table (for dlsym) */
 extern size_t dynlib_numfunctions;
 
 // relocate `mod` and resolve its imports against dynlib_functions[] (and the

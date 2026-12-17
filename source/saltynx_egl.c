@@ -9,7 +9,8 @@
 extern EGLBoolean __real_eglSwapBuffers(EGLDisplay display, EGLSurface surface);
 extern __eglMustCastToProperFunctionPointerType __real_eglGetProcAddress(const char *name);
 
-EGLBoolean __wrap_eglSwapBuffers(EGLDisplay display, EGLSurface surface) {
+EGLBoolean __wrap_eglSwapBuffers(EGLDisplay display, EGLSurface surface)
+{
     GLint viewport[4] = {0, 0, 0, 0};
     EGLint width = 0, height = 0;
     if (eglGetCurrentContext() != EGL_NO_CONTEXT) {
@@ -17,8 +18,7 @@ EGLBoolean __wrap_eglSwapBuffers(EGLDisplay display, EGLSurface surface) {
          * desktop GL dynamically instead of linking GLES entry-point stubs. */
         typedef void (*GetInteger)(GLenum, GLint *);
         GetInteger get_integer = (GetInteger)__real_eglGetProcAddress("glGetIntegerv");
-        if (get_integer)
-            get_integer(GL_VIEWPORT, viewport);
+        if (get_integer) get_integer(GL_VIEWPORT, viewport);
         width = viewport[2];
         height = viewport[3];
     }
@@ -28,14 +28,14 @@ EGLBoolean __wrap_eglSwapBuffers(EGLDisplay display, EGLSurface surface) {
     }
     const EGLBoolean result = __real_eglSwapBuffers(display, surface);
     if (result == EGL_TRUE) {
-        if (width > 0 && height > 0)
-            saltynx_set_resolution((uint32_t)width, (uint32_t)height);
+        if (width > 0 && height > 0) saltynx_set_resolution((uint32_t)width, (uint32_t)height);
         saltynx_frame(2); /* SaltyNX OpenGL / OpenGL ES API identifier. */
     }
     return result;
 }
 
-__eglMustCastToProperFunctionPointerType __wrap_eglGetProcAddress(const char *name) {
+__eglMustCastToProperFunctionPointerType __wrap_eglGetProcAddress(const char *name)
+{
     /* Some guests and SDL resolve EGL entry points through this path. */
     if (name && strcmp(name, "eglSwapBuffers") == 0)
         return (__eglMustCastToProperFunctionPointerType)__wrap_eglSwapBuffers;

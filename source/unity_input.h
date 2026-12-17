@@ -25,7 +25,7 @@
 #include <stdint.h>
 
 
-#define UI_MAX_POINTERS 10
+#define UI_MAX_POINTERS              10
 
 /* Android action / source / keycode constants */
 #define AMOTION_ACTION_DOWN          0
@@ -45,22 +45,21 @@
 
 /* constructors -> opaque jobject (the reused handle). action already encodes the
  * pointer index in its high byte for POINTER_DOWN/UP. */
-void *unity_motionevent(int action, int count,
-                        const int *ids, const float *xs, const float *ys);
+void *unity_motionevent(int action, int count, const int *ids, const float *xs, const float *ys);
 void *unity_keyevent(int action, int keycode);
 /* MotionEvent.obtain(src) copy factory -- returns a separate UEvent copy of src
  * (or src unchanged if it isn't one of ours). */
 void *unity_motionevent_obtain(void *src);
 
 /* dispatch hooks (called from jni_fake.c's dispatch_int / dispatch_float) */
-int       input_owns_class(const char *cls);
-int       input_owns_recv (const void *recv);   /* true if recv is our event handle */
-int       input_recv_is_motion(const void *recv); /* true if recv is a MotionEvent */
+int input_owns_class(const char *cls);
+int input_owns_recv(const void *recv);      /* true if recv is our event handle */
+int input_recv_is_motion(const void *recv); /* true if recv is a MotionEvent */
 /* Unity 6's two nativeInjectEvent class caches can arrive as untyped fake Java
  * classes.  The constructor resets the per-injection classifier; this hook then
  * answers its verified KeyEvent-first, MotionEvent-second instanceof sequence. */
-int       input_instanceof_untyped(const void *recv);
-uint64_t  input_dispatch_int  (void *recv, const void *id, va_list va); /* int + long */
-float     input_dispatch_float(void *recv, const void *id, va_list va);
+int input_instanceof_untyped(const void *recv);
+uint64_t input_dispatch_int(void *recv, const void *id, va_list va); /* int + long */
+float input_dispatch_float(void *recv, const void *id, va_list va);
 
 #endif /* UNITY_INPUT_H */

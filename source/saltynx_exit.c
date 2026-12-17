@@ -4,7 +4,8 @@
 
 extern void NX_NORETURN __real___libnx_exit(int rc);
 
-void NX_NORETURN __wrap___libnx_exit(int rc) {
+void NX_NORETURN __wrap___libnx_exit(int rc)
+{
     saltynx_stop();
     __real___libnx_exit(rc);
 }

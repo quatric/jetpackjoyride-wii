@@ -15,9 +15,8 @@
 
 #include <stdint.h>
 
-uint32_t slCreateEngine(void **pEngine, uint32_t numOptions, const void *pEngineOptions,
-                        uint32_t numInterfaces, const void *pInterfaceIds,
-                        const void *pInterfaceRequired);
+uint32_t slCreateEngine(void **pEngine, uint32_t numOptions, const void *pEngineOptions, uint32_t numInterfaces,
+                        const void *pInterfaceIds, const void *pInterfaceRequired);
 
 void opensles_shutdown(void);
 
