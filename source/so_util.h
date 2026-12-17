@@ -15,38 +15,38 @@
 
 #define ALIGN_MEM(x, align) (((x) + ((align) - 1)) & ~((align) - 1))
 
-#define SO_MAX_SEGMENTS 8
+#define SO_MAX_SEGMENTS     8
 
 typedef struct {
-  char *symbol;
-  uintptr_t func;
+    char *symbol;
+    uintptr_t func;
 } DynLibFunction;
 
 typedef struct so_module {
-  struct so_module *next;
-  char name[64];
+    struct so_module *next;
+    char name[64];
 
-  // entire LOAD zone
-  void *load_base, *load_virtbase;
-  size_t load_size;
-  void *load_memrv; // VirtmemReservation *
+    // entire LOAD zone
+    void *load_base, *load_virtbase;
+    size_t load_size;
+    void *load_memrv; // VirtmemReservation *
 
-  // copy of the unmodified program headers (link-time vaddrs),
-  // needed for dl_iterate_phdr / exception unwinding
-  Elf64_Phdr phdr[SO_MAX_SEGMENTS * 2];
-  int phnum;
+    // copy of the unmodified program headers (link-time vaddrs),
+    // needed for dl_iterate_phdr / exception unwinding
+    Elf64_Phdr phdr[SO_MAX_SEGMENTS * 2];
+    int phnum;
 
-  // temporary file image
-  void *so_base;
-  size_t so_size;
+    // temporary file image
+    void *so_base;
+    size_t so_size;
 
-  Elf64_Ehdr *elf_hdr;
-  Elf64_Phdr *prog_hdr;
-  Elf64_Shdr *sec_hdr;
-  Elf64_Sym *syms;
-  int num_syms;
-  char *shstrtab;
-  char *dynstrtab;
+    Elf64_Ehdr *elf_hdr;
+    Elf64_Phdr *prog_hdr;
+    Elf64_Shdr *sec_hdr;
+    Elf64_Sym *syms;
+    int num_syms;
+    char *shstrtab;
+    char *dynstrtab;
 } so_module;
 
 void hook_arm64(uintptr_t addr, uintptr_t dst);

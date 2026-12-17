@@ -15,10 +15,8 @@ extern void *fake_env; // JNIEnv *
 // set when the engine asks the activity to finish
 extern volatile int jni_quit_requested;
 
-typedef void (*jni_snapshot_opened_fn)(void *env, void *clazz,
-                                       int32_t request_id, void *result);
-typedef void (*jni_snapshot_committed_fn)(void *env, void *clazz,
-                                          int32_t request_id, void *result);
+typedef void (*jni_snapshot_opened_fn)(void *env, void *clazz, int32_t request_id, void *result);
+typedef void (*jni_snapshot_committed_fn)(void *env, void *clazz, int32_t request_id, void *result);
 
 void jni_init(void);
 void jni_process_soft_keyboard(void);

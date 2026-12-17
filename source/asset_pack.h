@@ -10,8 +10,7 @@ int asset_pack_active(void);
 const char *asset_pack_error(void);
 
 int asset_pack_stat_path(const char *path, uint64_t *size, uint64_t *ino);
-int asset_pack_stat_path_info(const char *path, uint64_t *size, uint64_t *ino,
-                              int *directory);
+int asset_pack_stat_path_info(const char *path, uint64_t *size, uint64_t *ino, int *directory);
 int asset_pack_stat_relative(const char *path, uint64_t *size, uint64_t *ino);
 int asset_pack_open_path(const char *path);
 int asset_pack_dup_fd(int fd);

@@ -19,18 +19,16 @@ void AAudioStreamBuilder_setSharingMode(AAudioStreamBuilder *builder, int32_t mo
 void AAudioStreamBuilder_setContentType(AAudioStreamBuilder *builder, int32_t type);
 void AAudioStreamBuilder_setUsage(AAudioStreamBuilder *builder, int32_t usage);
 void AAudioStreamBuilder_setBufferCapacityInFrames(AAudioStreamBuilder *builder, int32_t frames);
-void AAudioStreamBuilder_setDataCallback(AAudioStreamBuilder *builder, void *callback,
-                                         void *user_data);
-void AAudioStreamBuilder_setErrorCallback(AAudioStreamBuilder *builder, void *callback,
-                                          void *user_data);
+void AAudioStreamBuilder_setDataCallback(AAudioStreamBuilder *builder, void *callback, void *user_data);
+void AAudioStreamBuilder_setErrorCallback(AAudioStreamBuilder *builder, void *callback, void *user_data);
 int32_t AAudioStreamBuilder_openStream(AAudioStreamBuilder *builder, AAudioStream **stream);
 
 int32_t AAudioStream_close(AAudioStream *stream);
 int32_t AAudioStream_requestStart(AAudioStream *stream);
 int32_t AAudioStream_requestPause(AAudioStream *stream);
 int32_t AAudioStream_requestStop(AAudioStream *stream);
-int32_t AAudioStream_waitForStateChange(AAudioStream *stream, int32_t input_state,
-                                        int32_t *next_state, int64_t timeout_ns);
+int32_t AAudioStream_waitForStateChange(AAudioStream *stream, int32_t input_state, int32_t *next_state,
+                                        int64_t timeout_ns);
 int32_t AAudioStream_getState(AAudioStream *stream);
 int32_t AAudioStream_getFramesPerBurst(AAudioStream *stream);
 int32_t AAudioStream_getFramesPerDataCallback(AAudioStream *stream);

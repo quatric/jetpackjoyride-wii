@@ -40,11 +40,11 @@ int __vsnprintf_chk_fake(char *s, size_t maxlen, int flag, size_t slen, const ch
 int __vsprintf_chk_fake(char *s, int flag, size_t slen, const char *fmt, va_list va);
 int __snprintf_chk_fake(char *s, size_t maxlen, int flag, size_t slen, const char *fmt, ...);
 int __sprintf_chk_fake(char *s, int flag, size_t slen, const char *fmt, ...);
-int  __open_2_fake(const char *path, int flags);
+int __open_2_fake(const char *path, int flags);
 long __read_chk_fake(int fd, void *buf, size_t count, size_t buflen);
 long __pread_chk_fake(int fd, void *buf, size_t count, long off, size_t buflen);
 void __FD_SET_chk_fake(int fd, void *set, size_t setlen);
-int  __FD_ISSET_chk_fake(int fd, const void *set, size_t setlen);
+int __FD_ISSET_chk_fake(int fd, const void *set, size_t setlen);
 
 // misc bionic
 int __system_property_get_fake(const char *name, char *value);
@@ -85,12 +85,18 @@ FILE *fdopen_fake(int fd, const char *mode);
 void *newlocale_fake(int mask, const char *locale, void *base);
 void freelocale_fake(void *loc);
 void *uselocale_fake(void *loc);
-int iswalpha_l_fake(int wc, void *loc); int iswblank_l_fake(int wc, void *loc);
-int iswcntrl_l_fake(int wc, void *loc); int iswdigit_l_fake(int wc, void *loc);
-int iswlower_l_fake(int wc, void *loc); int iswprint_l_fake(int wc, void *loc);
-int iswpunct_l_fake(int wc, void *loc); int iswspace_l_fake(int wc, void *loc);
-int iswupper_l_fake(int wc, void *loc); int iswxdigit_l_fake(int wc, void *loc);
-int towlower_l_fake(int wc, void *loc); int towupper_l_fake(int wc, void *loc);
+int iswalpha_l_fake(int wc, void *loc);
+int iswblank_l_fake(int wc, void *loc);
+int iswcntrl_l_fake(int wc, void *loc);
+int iswdigit_l_fake(int wc, void *loc);
+int iswlower_l_fake(int wc, void *loc);
+int iswprint_l_fake(int wc, void *loc);
+int iswpunct_l_fake(int wc, void *loc);
+int iswspace_l_fake(int wc, void *loc);
+int iswupper_l_fake(int wc, void *loc);
+int iswxdigit_l_fake(int wc, void *loc);
+int towlower_l_fake(int wc, void *loc);
+int towupper_l_fake(int wc, void *loc);
 int strcoll_l_fake(const char *a, const char *b, void *loc);
 size_t strxfrm_l_fake(char *dst, const char *src, size_t n, void *loc);
 size_t strftime_l_fake(char *s, size_t max, const char *fmt, const void *tm, void *loc);
@@ -136,13 +142,13 @@ int madvise_fake(void *addr, size_t len, int advice);
 // fd routing (fake pipe vs real files)
 long read_fake(int fd, void *buf, size_t count);
 long pread_fake(int fd, void *buf, size_t count, long off);
-long z_lseek(int fd, long off, int whence);   /* real lseek; also services lseek64 */
-int  truncate_fake(const char *path, long len);
+long z_lseek(int fd, long off, int whence); /* real lseek; also services lseek64 */
+int truncate_fake(const char *path, long len);
 long write_fake(int fd, const void *buf, size_t count);
-int  close_fake(int fd);
-int  pipe_fake(int fds[2]);
-int  poll_fake(void *fds, unsigned long nfds, int timeout);
-int  select_fake(int n, void *r, void *w, void *e, void *t);
+int close_fake(int fd);
+int pipe_fake(int fds[2]);
+int poll_fake(void *fds, unsigned long nfds, int timeout);
+int select_fake(int n, void *r, void *w, void *e, void *t);
 
 // networking (offline stubs)
 int socket_fake(int d, int t, int p);
